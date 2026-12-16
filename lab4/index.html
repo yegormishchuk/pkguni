@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Базовые растровые алгоритмы</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Базовые растровые алгоритмы</h1>
+  <p class="sub">Лабораторная работа №4</p>
+  <div class="layout">
+    <section class="panel">
+      <div class="row"><strong id="figure"></strong><span id="stats"></span></div>
+      <div id="plot" aria-label="Координатная сетка"></div>
+      <div class="row"><span id="hint"></span><output id="cursor"></output></div>
+    </section>
+    <aside class="panel">
+      <label>Алгоритм<select id="method">
+        <option value="StepLine">Пошаговый</option>
+        <option value="DDALine">ЦДА</option>
+        <option value="BresenhamLine" selected>Брезенхем · отрезок</option>
+        <option value="BresenhamCircle">Брезенхем · окружность</option>
+        <option value="WuLine">Ву · сглаживание</option>
+        <option value="CastleLine">Кастл–Питвей · отрезок</option>
+        <option value="PittewayEllipse">Питвей · эллипс</option>
+      </select></label>
+      <form id="coords"></form>
+      <div class="row"><button id="reset">Пример</button><button id="fit">Вписать</button></div>
+      <label>Масштаб <output id="scale"></output>
+        <input type="range" id="zoom" min="4" max="100" value="10">
+      </label>
+      <p id="warning" hidden></p>
+      <h2>Как строится растр</h2>
+      <p id="explain"></p>
+      <p>Целая пара (x, y) задаёт центр клетки. Ось X направлена вправо, Y — вверх. Шаг сетки равен единице.</p>
+    </aside>
+  </div>
+  <details class="panel" id="bench">
+    <summary>Стресс-тест и графики</summary>
+    <p>До 100 000 лучей в восьми октантах и 50 000 окружностей. Время заполнения массива в миллисекундах, медиана трёх запусков без отрисовки.</p>
+    <div class="row"><button id="run">Запустить стресс-тест</button><span id="status" role="status"></span></div>
+    <div id="charts"></div>
+  </details>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
