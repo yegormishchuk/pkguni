@@ -77,14 +77,11 @@ function draw() {
   c.setLineDash([])
   let result
   if (lines) {
-    const a={mul:0,div:0}, b={mul:0,div:0}
-    result=shapes.map(s=>{
-      const cs=cohen(s,w,a), lb=liang(s,w,b)
-      return method.selectedIndex===0 ? midpoint(s,w) : method.selectedIndex===1 ? cs : lb
-    })
+    const clip=[midpoint,cohen,liang][method.selectedIndex]
+    result=shapes.map(s=>clip(s,w))
     $('title').textContent=method.selectedOptions[0].text
     $('stats').textContent='Видно '+result.filter(Boolean).length+' из '+shapes.length
-    $('info').textContent='Умножения / деления на всех отрезках. Сазерленд — Коэн: '+a.mul+' / '+a.div+'. Лианг — Барски: '+b.mul+' / '+b.div+'.'
+    $('info').textContent='Координаты видимых частей в порядке ввода отрезков.'
   } else {
     const simple=mode.value==='convex'
     result=simple ? [convex(shapes[0],w)].filter(s=>s.length) : weiler(shapes,w)

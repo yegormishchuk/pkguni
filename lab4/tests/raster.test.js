@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { RasterEngine as R } from '../js/model/RasterEngine.js';
 import { VirtualGrid } from '../js/model/VirtualGrid.js';
 import { model } from '../js/viewmodel/raster.js';
-import { sample } from '../js/model/benchmark.js';
 
 function points(draw, ...args) {
   const result = [];
@@ -67,13 +66,4 @@ test('Матрица: максимум интенсивности, сброс и
   g.clear();
   assert.equal(g.rows[0][0],0);
   assert.equal(model('BresenhamCircle',[-50,50,50]).extent,100);
-});
-
-test('Стресс-тест: 100 000 лучей и 50 000 радиусов', () => {
-  const { lines,radii } = sample(128);
-  assert.equal(lines.length,200000);
-  assert.equal(radii.length,50000);
-  assert.equal(new Set(radii).size,128);
-  for (let i=0; i<lines.length; i+=2)
-    assert.ok(Math.abs(Math.hypot(lines[i],lines[i+1])-128)<1);
 });

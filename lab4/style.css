@@ -45,11 +45,11 @@ h1 { font-size: 22px; margin: 0 0 4px; }
 main { max-width: 1160px; }
 .layout { display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:14px; }
 .row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
-h2,summary { font-size:16px; font-weight:650; }
-summary,button,select,input[type=range] { cursor:pointer; }
+h2 { font-size:16px; font-weight:650; }
+button,select,input[type=range] { cursor:pointer; }
 h2 { margin:20px 0 6px; }
 p { margin:6px 0 14px; }
-p, #stats, #hint, #status { font-size:14px; color:var(--muted); }
+p, #stats, #hint { font-size:14px; color:var(--muted); }
 button,input,select { background:var(--panel); color:inherit; font:inherit; border:1px solid var(--border); border-radius:7px; padding:7px 10px; }
 input,select { display:block; width:100%; margin-top:5px; accent-color:var(--accent); }
 input[type=range] { padding:0; direction:rtl; }
@@ -57,7 +57,7 @@ label { display:block; font-weight:550; margin-bottom:16px; }
 form { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
 button:hover { border-color:var(--accent); }
 button:disabled { opacity:.6; cursor:wait; }
-#fit,#run { color:var(--accent-text); background:var(--accent); }
+#fit { color:var(--accent-text); background:var(--accent); }
 aside .row { margin-bottom:20px; }
 aside button { flex:1; }
 output { color:var(--accent); font-variant-numeric:tabular-nums; }
@@ -69,14 +69,8 @@ output { color:var(--accent); font-variant-numeric:tabular-nums; }
 .pixel { background:var(--accent); width:calc(var(--cell) - 1px); height:calc(var(--cell) - 1px); }
 .axis { background:var(--text); opacity:.65; }
 .tick { transform:translate(-50%,-50%); }
-details { margin-top:14px; }
-#charts { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; }
-.bar { display:grid; grid-template-columns:115px 1fr 55px; align-items:center; font-size:13px; gap:6px; text-align:right; font-variant-numeric:tabular-nums; }
-.bar i { height:10px; background:var(--accent); }
-.bar:nth-child(even) i { background:#15958a; }
-.group { margin-top:10px; font-size:14px; font-weight:600; }
 @media(max-width:800px) {
-  .layout,#charts { grid-template-columns:minmax(0,1fr); }
+  .layout { grid-template-columns:minmax(0,1fr); }
   main { padding:12px 8px; }
   .panel { padding:12px; }
   #plot { height:420px; }

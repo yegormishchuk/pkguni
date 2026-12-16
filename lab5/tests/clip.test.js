@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {EPS,midpoint,cohen,liang} from '../js/segments.js'
 import {convex,weiler,rectangle} from '../js/polygon.js'
-import {generate,build,query,box} from '../js/tree.js'
 import {parse,format} from '../js/input.js'
 
 const w=[0,0,4,4]
@@ -24,9 +23,10 @@ for (const fn of [midpoint,cohen,liang]) {
   })
 }
 test('Сравнение на 3000 отрезках',()=>{
-  const data=generate(3000)
-  for (let i=0;i<data.length;i+=4) {
-    const line=[[data[i],data[i+1]],[data[i+2],data[i+3]]].map(p=>p.map(x=>x%10-3))
+  let seed=15
+  const coord=()=>10*((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)-3
+  for (let i=0;i<3000;i++) {
+    const line=[[coord(),coord()],[coord(),coord()]]
     const expected=liang(line,w)
     close(midpoint(line,w),expected)
     close(cohen(line,w),expected)
@@ -57,17 +57,4 @@ test('Форматы файлов и неверные данные',()=>{
   for (const m of ['lines','convex','complex']) assert.deepEqual(parse(format(example(m),m),m),example(m))
   for (const text of ['1\n2 3 NaN 4\n0 0 4 4','1\n0 0 2 3\n4 4 0 0','2\n1 2 3 4\n0 0 4 4'])
     assert.throws(()=>parse(text,'lines'))
-})
-test('Индекс возвращает те же фрагменты, что и полный обход',()=>{
-  const data=generate(20000), tree=build(data,6)
-  for (let i=0;i<6;i++) {
-    const w=box(i,100), actual=[], expected=[]
-    for (let j=0;j<data.length;j+=4) {
-      const part=liang([[data[j],data[j+1]],[data[j+2],data[j+3]]],w)
-      if (part) expected.push(part)
-    }
-    const stats=query(tree,w,p=>actual.push(p))
-    assert.ok(stats.checked<20000)
-    assert.deepEqual(actual.sort(),expected.sort())
-  }
 })
