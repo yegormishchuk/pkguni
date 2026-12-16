@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отсечение отрезков и многоугольников</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Отсечение отрезков и многоугольников</h1>
+<p class="sub">Лабораторная работа №5 · Вариант 15</p>
+<div class="layout">
+<section class="panel">
+  <div class="row"><strong id="title"></strong><span id="stats"></span></div>
+  <canvas id="plot" aria-label="Координатная плоскость с отсекающим окном"></canvas>
+  <div id="legend" class="row"><span style="--line:#dd8423">Окно</span><span style="--line:#8795ae">Исходные данные</span><span style="--line:var(--accent)">Видимая часть</span></div>
+  <div class="row"><p>Тяните точки, отрезки или рамку. Колесо меняет масштаб.</p><output id="cursor"></output></div>
+  <div class="row"><button id="fit">Вписать</button><span id="scale"></span></div>
+</section>
+<aside class="panel">
+<label>Режим<select id="mode"><option value="lines">Отрезки</option><option value="convex">Выпуклый многоугольник</option><option value="complex">Сложные контуры</option></select></label>
+<label id="methodLabel">Алгоритм<select id="method"><option>Средняя точка</option><option>Сазерленд — Коэн</option><option>Лианг — Барски</option></select></label>
+<label for="data">Исходные данные</label>
+<textarea id="data" rows="9" spellcheck="false"></textarea>
+<p id="format"></p>
+<input type="file" id="file" accept=".txt,text/plain" aria-label="Загрузить TXT">
+<p id="err" role="alert"></p>
+<div class="row"><button id="reset">Пример</button><button id="apply">Применить</button></div>
+</aside>
+</div>
+<section class="panel" style="margin-top:14px">
+<strong>Результат отсечения</strong>
+<p id="info"></p><div id="readout"></div>
+</section>
+<details class="panel" id="bench">
+<summary>Стресс-тест и графики · 500 000 отрезков</summary>
+<p>Окно 32 × 32 движется по полю 1000 × 1000. Показана область внутри окна. Глубина дерева — 6.</p>
+<button id="run">Запустить</button> <output id="status"></output>
+<canvas id="live" width="520" height="520" hidden></canvas>
+<h2>Медиана времени отсечения, мс</h2>
+<p id="device"></p><div id="charts"></div>
+</details>
+</main>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/bench.js"></script>
+</html>

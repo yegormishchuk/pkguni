@@ -1,0 +1,96 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1240P",
+  "node": "v24.11.1",
+  "rows": [
+    {
+      "depth": 0,
+      "count": 125000,
+      "visible": 139,
+      "ms": 6.661
+    },
+    {
+      "depth": 0,
+      "count": 250000,
+      "visible": 277,
+      "ms": 12.799
+    },
+    {
+      "depth": 0,
+      "count": 500000,
+      "visible": 550,
+      "ms": 22.205
+    },
+    {
+      "depth": 2,
+      "count": 125000,
+      "visible": 139,
+      "ms": 0.852
+    },
+    {
+      "depth": 2,
+      "count": 250000,
+      "visible": 277,
+      "ms": 1.055
+    },
+    {
+      "depth": 2,
+      "count": 500000,
+      "visible": 550,
+      "ms": 2.68
+    },
+    {
+      "depth": 4,
+      "count": 125000,
+      "visible": 139,
+      "ms": 0.28
+    },
+    {
+      "depth": 4,
+      "count": 250000,
+      "visible": 277,
+      "ms": 0.257
+    },
+    {
+      "depth": 4,
+      "count": 500000,
+      "visible": 550,
+      "ms": 0.642
+    },
+    {
+      "depth": 6,
+      "count": 125000,
+      "visible": 139,
+      "ms": 0.111
+    },
+    {
+      "depth": 6,
+      "count": 250000,
+      "visible": 277,
+      "ms": 0.179
+    },
+    {
+      "depth": 6,
+      "count": 500000,
+      "visible": 550,
+      "ms": 0.353
+    },
+    {
+      "depth": 8,
+      "count": 125000,
+      "visible": 139,
+      "ms": 0.125
+    },
+    {
+      "depth": 8,
+      "count": 250000,
+      "visible": 277,
+      "ms": 0.352
+    },
+    {
+      "depth": 8,
+      "count": 500000,
+      "visible": 550,
+      "ms": 0.622
+    }
+  ]
+}
