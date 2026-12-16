@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Трёхмерные преобразования</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Трёхмерные преобразования</h1>
+<p class="sub">Лабораторная работа №6 · Мищук Егор · Каркасная модель буквы «М»</p>
+<div class="layout">
+<section class="panel">
+  <div class="row"><strong>Общий вид</strong><button id="view">Исходный ракурс</button></div>
+  <canvas id="scene" aria-label="Объёмная модель буквы М"></canvas>
+  <div class="row hint"><span>Тяните мышью для смены ракурса.</span><span id="grid"></span><label><input type="checkbox" id="axis"> Ось AB</label></div>
+  <div class="planes">
+    <div>Oxy<canvas id="xy"></canvas></div>
+    <div>Oxz<canvas id="xz"></canvas></div>
+    <div>Oyz<canvas id="yz"></canvas></div>
+  </div>
+</section>
+<aside class="panel">
+<form id="controls">
+  <strong>Преобразования</strong>
+  <div id="vectors"></div>
+  <div class="row"><label for="angle">Угол, °</label><input type="number" id="angle" value="0" min="-360" max="360" step="any" required></div>
+  <input type="range" id="slider" min="-360" max="360" value="0" aria-label="Угол поворота">
+  <p id="error" role="alert"></p>
+  <div class="row"><button type="reset">Сбросить</button><button id="apply">Закрепить</button></div>
+  <p class="hint">Изменения видны сразу. Закрепите результат, чтобы начать следующий шаг.</p>
+</form>
+<strong>Итоговая матрица</strong>
+<table id="matrix" aria-label="Матрица преобразования"></table>
+<div class="hint">M = T · R(AB) · S · M₀</div>
+</aside>
+</div>
+</main>
+<script type="module" src="js/app.js"></script>
+</html>

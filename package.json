@@ -3,12 +3,13 @@
   "private": true,
   "description": "Лабораторные работы по компьютерной графике",
   "scripts": {
-    "test": "npm run test:lab1 && npm run test:lab2 && npm run test:lab3 && npm run test:lab4 && npm run test:lab5",
+    "test": "npm run test:lab1 && npm run test:lab2 && npm run test:lab3 && npm run test:lab4 && npm run test:lab5 && npm run test:lab6",
     "test:lab1": "npm --prefix lab1 test",
     "test:lab2": "npm --prefix lab2 test",
     "test:lab3": "npm --prefix lab3 test",
     "test:lab4": "npm --prefix lab4 test",
-    "test:lab5": "npm --prefix lab5 test"
+    "test:lab5": "npm --prefix lab5 test",
+    "test:lab6": "npm --prefix lab6 test"
   },
   "engines": {
     "node": ">=20"
