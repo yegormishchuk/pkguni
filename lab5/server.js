@@ -17,5 +17,5 @@ export const server = createServer(async (req, res) => {
   }
 });
 const port = Number(process.env.PORT || 8005);
-const host = process.env.PORT ? '127.0.0.1' : '127.0.0.1';
+const host = process.env.PORT ? '0.0.0.0' : '127.0.0.1';
 server.listen(port, host, () => console.log(`http://${host}:${server.address().port}/`));
