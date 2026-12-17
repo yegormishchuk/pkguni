@@ -1,9 +1,9 @@
 import {parse,format} from './input.js'
-import {midpoint,liang,cohen,same} from './segments.js'
-import {rectangle,convex,weiler} from './polygon.js'
+import {midpoint,same} from './segments.js'
+import {rectangle,convex} from './polygon.js'
 
 const $=id=>document.getElementById(id)
-const canvas=$('plot'), c=canvas.getContext('2d'), mode=$('mode'), method=$('method')
+const canvas=$('plot'), c=canvas.getContext('2d'), mode=$('mode')
 const color=name=>getComputedStyle(document.body).getPropertyValue('--'+name).trim()
 const fmt=n=>String(+n.toFixed(7))
 const point=p=>'('+p.map(fmt).join(', ')+')'
@@ -77,17 +77,15 @@ function draw() {
   c.setLineDash([])
   let result
   if (lines) {
-    const clip=[midpoint,cohen,liang][method.selectedIndex]
-    result=shapes.map(s=>clip(s,w))
-    $('title').textContent=method.selectedOptions[0].text
+    result=shapes.map(s=>midpoint(s,w))
+    $('title').textContent='Метод средней точки'
     $('stats').textContent='Видно '+result.filter(Boolean).length+' из '+shapes.length
     $('info').textContent='Координаты видимых частей в порядке ввода отрезков.'
   } else {
-    const simple=mode.value==='convex'
-    result=simple ? [convex(shapes[0],w)].filter(s=>s.length) : weiler(shapes,w)
-    $('title').textContent=simple?'Сазерленд — Ходжман':'Уайлер — Атертон'
+    result=[convex(shapes[0],w)].filter(s=>s.length)
+    $('title').textContent='Сазерленд — Ходжман'
     $('stats').textContent='Контуров: '+result.length
-    $('info').textContent=simple?'Вершины после отсечения четырьмя сторонами окна.':'Внешние границы идут против часовой стрелки, отверстия — по часовой.'
+    $('info').textContent='Вершины после отсечения четырьмя сторонами окна.'
   }
   stroke(result,!lines,accent,lines?4:3,!lines)
   for (const shape of [...shapes,frame]) for (const p of shape) {
@@ -107,9 +105,8 @@ function apply() {
 }
 async function example() {
   const m=mode.value
-  $('methodLabel').hidden=m!=='lines'
   $('format').textContent=(m==='lines'?'Число отрезков, затем строки x₁ y₁ x₂ y₂.':
-    'Число вершин, затем пары x y по порядку обхода.'+(m==='complex'?' Повторите для каждого контура.':''))+' В конце xmin ymin xmax ymax.'
+    'Число вершин, затем пары x y по порядку обхода.')+' В конце xmin ymin xmax ymax.'
   const response=await fetch('examples/'+m+'.txt')
   const data=await response.text()
   if (mode.value===m) { $('data').value=data.trim(); apply() }
@@ -121,7 +118,6 @@ $('file').onchange=async e=>{
 $('reset').onclick=mode.onchange=example
 $('apply').onclick=apply
 $('fit').onclick=fit
-method.onchange=draw
 
 const pos=e=>[e.offsetX,e.offsetY]
 canvas.onwheel=e=>{

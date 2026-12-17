@@ -37,34 +37,3 @@ export function midpoint([a,b], w) {
     Math.abs(x-w[i+2]) <= 2*EPS ? w[i+2] : x)
   return [snap(first),snap(last)]
 }
-
-export function cohen([a,b],w) {
-  for (;;) {
-    const i=code(a,w), j=code(b,w)
-    if (i & j) return null
-    if (!(i | j)) return [a,b]
-    const k=i || j
-    const axis=k & 3 ? 0 : 1
-    const bound=w[k & 1 ? 0 : k & 2 ? 2 : k & 4 ? 1 : 3]
-    const p=[...a], other=1-axis
-    p[axis]=bound
-    p[other]+=(b[other]-a[other])*(bound-a[axis])/(b[axis]-a[axis])
-    if (i) a=p
-    else b=p
-  }
-}
-
-export function liang([[x,y],[u,v]],[l,b,r,t]) {
-  const dx=u-x, dy=v-y
-  let start=0, end=1
-  const tol=EPS/Math.max(1,Math.abs(dx),Math.abs(dy))
-  function edge(p,q) {
-    if (Math.abs(p)<=EPS) return q>=-EPS
-    const f=q/p
-    if (p<0) start=Math.max(start,f)
-    else end=Math.min(end,f)
-    return start<=end+tol
-  }
-  if (!edge(-dx,x-l)||!edge(dx,r-x)||!edge(-dy,y-b)||!edge(dy,t-y)) return null
-  return [[x+dx*start,y+dy*start],[x+dx*end,y+dy*end]]
-}
