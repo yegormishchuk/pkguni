@@ -63,6 +63,10 @@ form.onreset = e => {
   update();
 };
 
+function cameraDepth([x,y,z]) {
+  return y*Math.sin(pitch)+(z*Math.cos(yaw)-x*Math.sin(yaw))*Math.cos(pitch);
+}
+
 function camera([x,y,z]) {
   const depth = z*Math.cos(yaw)-x*Math.sin(yaw);
   return [x*Math.cos(yaw)+z*Math.sin(yaw), y*Math.cos(pitch)-depth*Math.sin(pitch)];
@@ -120,15 +124,17 @@ function render(canvas,projection,labels) {
   const main = labels==='xyz';
   const accent = color('accent');
   ctx.lineCap='round';
+  const front = cameraDepth(transform(matrix,[0,0,1])) >= cameraDepth(transform(matrix,[0,0,-1])) ? 1 : -1;
   for (const [i,j] of edges) {
-    ctx.globalAlpha = main && i>=12 ? .52 : 1;
-    line(pixels[i],pixels[j],accent,main ? 2.5 : 1.8);
+    const side = vertices[i][2] !== vertices[j][2];
+    ctx.globalAlpha = main ? (side ? .55 : vertices[i][2] === front ? 1 : .35) : 1;
+    line(pixels[i],pixels[j],accent,main && !side ? 2.3 : 1.2);
   }
   ctx.globalAlpha=1;
   ctx.fillStyle=accent;
-  for (const p of pixels) {
+  if (main) for (const p of pixels) {
     ctx.beginPath();
-    ctx.arc(...p,main ? 3.6 : 1.8,0,2*Math.PI);
+    ctx.arc(...p,1.6,0,2*Math.PI);
     ctx.fill();
   }
   if (main) {

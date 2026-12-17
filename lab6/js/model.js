@@ -1,14 +1,31 @@
-export const vertices = [
-  [-4,-4,1], [-4,4,1], [-2,4,1], [0,0,1], [2,4,1], [4,4,1],
-  [4,-4,1], [2,-4,1], [2,1,1], [0,-3,1], [-2,1,1], [-2,-4,1]
-];
-const n = vertices.length;
-vertices.push(...vertices.map(([x,y,z]) => [x,y,-z]));
+export const vertices = [];
 export const edges = [];
-for (let i = 0; i < n; i++) {
-  const j = (i+1)%n;
-  edges.push([i,j], [i+n,j+n], [i,i+n]);
+const teeth = 12;
+const pitch = 2*Math.PI/teeth;
+
+// Каждый контур замыкается отдельно, чтобы отверстие оставалось сквозным.
+function addContour(profile) {
+  const start = vertices.length;
+  const n = profile.length;
+  for (const z of [1,-1]) {
+    for (const [radius,angle] of profile) {
+      vertices.push([radius*Math.cos(angle),radius*Math.sin(angle),z]);
+    }
+  }
+  for (let k=0;k<n;k++) {
+    const i = start+k, j = start+(k+1)%n;
+    edges.push([i,j], [i+n,j+n], [i,i+n]);
+  }
 }
+
+const rim = [];
+for (let i=0;i<teeth;i++) {
+  const angle = i*pitch;
+  rim.push([3.4,angle-.32*pitch], [4.3,angle-.18*pitch],
+           [4.3,angle+.18*pitch], [3.4,angle+.32*pitch]);
+}
+addContour(rim);
+addContour(Array.from({length:24},(_,i) => [1.45,i*2*Math.PI/24]));
 
 export function scale([x,y,z]) {
   return [[x,0,0,0],[0,y,0,0],[0,0,z,0],[0,0,0,1]];

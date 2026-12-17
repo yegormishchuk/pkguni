@@ -7,9 +7,23 @@ function near(actual,expected) {
 }
 
 test('Каркас замкнут, в каждой вершине сходятся три ребра', () => {
-  assert.equal(vertices.length,24);
-  assert.equal(edges.length,36);
-  for (let i=0;i<24;i++) assert.equal(edges.filter(e => e.includes(i)).length,3);
+  assert.equal(vertices.length,144);
+  assert.equal(edges.length,216);
+  for (let i=0;i<vertices.length;i++) assert.equal(edges.filter(e => e.includes(i)).length,3);
+});
+
+test('На каждом торце 12 вершинных рёбер зубьев и замкнутое отверстие', () => {
+  const radius = ([x,y]) => Math.hypot(x,y);
+  for (const z of [-1,1]) {
+    const face = edges.map(e => e.map(i => vertices[i])).filter(e => e.every(p => p[2] === z));
+    assert.equal(face.filter(e => e.every(p => radius(p)>4)).length,12);
+    const bore = face.filter(e => e.some(p => radius(p)<2));
+    assert.equal(bore.length,24);
+    for (const [a,b] of bore) {
+      near([radius(a),radius(b),Math.hypot(a[0]-b[0],a[1]-b[1])],
+           [1.45,1.45,2*1.45*Math.sin(Math.PI/24)]);
+    }
+  }
 });
 
 test('Положительный поворот вокруг смещённой оси Z', () => {
