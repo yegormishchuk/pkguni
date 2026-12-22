@@ -11,24 +11,16 @@
 | №5 | Отсечение отрезков и многоугольников, вариант 15 | [lab5](lab5/) |
 | №6 | Каркасная шестерёнка, трёхмерные преобразования и проекции | [lab6](lab6/) |
 
-## Запуск
+## Запуск онлайн
 
-Из корня репозитория запустите статический HTTP-сервер, например:
-
-```sh
-python -m http.server 8000
-```
-
-Откройте нужную работу:
-
-- Лабораторная №1: <http://localhost:8000/lab1/>
-- Лабораторная №2: <http://localhost:8000/lab2/>
-- Лабораторная №3: <http://localhost:8000/lab3/>
-- Лабораторная №4: <http://localhost:8000/lab4/>
-- Лабораторная №5: <http://localhost:8000/lab5/>
-- Лабораторная №6: <http://localhost:8000/lab6/>
-
-Для второй работы требуется HTTP-сервер: ES-модули и Web Workers не работают при открытии HTML как локального файла. Подробности — в [инструкции к лабораторной №2](lab2/README.md).
+| Работа | Где открыть |
+| --- | --- |
+| №1 | [GitHub Pages](https://yegormishchuk.github.io/pkguni-lab1/) |
+| №2 | [Railway](https://pkguni-production.up.railway.app/) |
+| №3 | [Railway](https://pkguni-lab3-production.up.railway.app/) |
+| №4 | [Railway](https://pkguni-lab4-mishchuk.up.railway.app/) |
+| №5 | [Railway](https://pkguni-lab5-production.up.railway.app/) |
+| №6 | [Railway](https://pkguni-lab6-production.up.railway.app/) |
 
 ## Тесты
 
